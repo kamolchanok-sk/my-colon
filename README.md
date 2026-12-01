@@ -18,7 +18,25 @@
 **สำหรับบุคลากรทางการแพทย์ (React Web)**
 ค้นหาผู้ป่วยด้วย HN หรือชื่อ, บันทึกข้อมูลสุขภาพ, ตรวจรูปที่ AI วิเคราะห์แล้วและยืนยันระดับพร้อมคำอธิบายและคำแนะนำที่ส่งถึงผู้ป่วย, ดูผลแบบประเมินย้อนหลัง และดาวน์โหลดข้อมูลเป็น Excel
 
-![ส่วนติดต่อผู้ใช้ฝั่งผู้ป่วย](docs/images/ui-patient.png)
+<img width="327" height="638" alt="image" src="https://github.com/user-attachments/assets/5e344f1d-95b9-4846-a46f-0f5086344459" />
+<img width="324" height="623" alt="image" src="https://github.com/user-attachments/assets/19c21df1-e931-46a3-89c9-b7446f03c630" />
+<img width="323" height="629" alt="image" src="https://github.com/user-attachments/assets/090fc375-8ae6-407f-9e38-b38dfe477049" />
+<img width="262" height="504" alt="image" src="https://github.com/user-attachments/assets/40f42435-2619-4642-b347-c8ce78ee3d48" />
+<img width="267" height="515" alt="image" src="https://github.com/user-attachments/assets/a633ff40-40ca-4df4-abcd-d08bed5127af" />
+<img width="259" height="501" alt="image" src="https://github.com/user-attachments/assets/4150c559-389e-4b39-a747-dc9c4f5c34b1" />
+<img width="259" height="511" alt="image" src="https://github.com/user-attachments/assets/5d96fb1f-54b2-458b-8b4e-a718b825de8a" />
+<img width="274" height="528" alt="image" src="https://github.com/user-attachments/assets/10c3ce23-0afd-44f2-9045-3a51edac15e6" />
+<img width="254" height="490" alt="image" src="https://github.com/user-attachments/assets/cd27a09c-eab2-4c5c-8ce6-a0bbd98838ff" />
+<img width="253" height="476" alt="image" src="https://github.com/user-attachments/assets/5d6fa980-934f-48e2-83bb-6b7034201165" />
+<img width="251" height="510" alt="image" src="https://github.com/user-attachments/assets/9bb5e66a-93be-4a82-99dc-28a637a9a8e7" />
+<img width="774" height="284" alt="image" src="https://github.com/user-attachments/assets/7f5b6e82-c25a-4df3-85ae-d0f82d1997c1" />
+<img width="663" height="373" alt="image" src="https://github.com/user-attachments/assets/aa226107-a194-4c8f-a959-0a42ac56a5b1" />
+<img width="865" height="375" alt="image" src="https://github.com/user-attachments/assets/d2a4e6d5-b240-46b6-a28c-d58d35ac0663" />
+<img width="836" height="434" alt="image" src="https://github.com/user-attachments/assets/e48b7175-97cd-4336-b906-2c7d598b4a5a" />
+<img width="601" height="573" alt="image" src="https://github.com/user-attachments/assets/f94372a9-be85-4713-85d7-80904d1ec8ca" />
+<img width="717" height="671" alt="image" src="https://github.com/user-attachments/assets/0b3e0ec7-0f4a-47b5-82a0-f6352b4cc0bd" />
+
+
 
 ## สถาปัตยกรรมระบบ
 
