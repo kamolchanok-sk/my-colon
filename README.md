@@ -33,7 +33,6 @@
 <img width="663" height="373" alt="image" src="https://github.com/user-attachments/assets/aa226107-a194-4c8f-a959-0a42ac56a5b1" />
 <img width="865" height="375" alt="image" src="https://github.com/user-attachments/assets/d2a4e6d5-b240-46b6-a28c-d58d35ac0663" />
 <img width="836" height="434" alt="image" src="https://github.com/user-attachments/assets/e48b7175-97cd-4336-b906-2c7d598b4a5a" />
-<img width="601" height="573" alt="image" src="https://github.com/user-attachments/assets/f94372a9-be85-4713-85d7-80904d1ec8ca" />
 <img width="717" height="671" alt="image" src="https://github.com/user-attachments/assets/0b3e0ec7-0f4a-47b5-82a0-f6352b4cc0bd" />
 
 
