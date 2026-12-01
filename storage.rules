@@ -1,0 +1,24 @@
+rules_version = '2';
+
+// 🔐 กฎการเข้าถึง Firebase Storage
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    function isStaff() { return request.auth != null && request.auth.token.staff == true; }
+
+    // รูปแผลจาก LINE (ชื่อไฟล์ = <LINE userId>_<เวลา>.jpg) — อัปโหลดโดย Cloud Functions เท่านั้น
+    match /wound_history/{fileName} {
+      allow read: if isStaff() ||
+        (request.auth != null && fileName.matches(request.auth.uid + '_.*'));
+      allow write: if false;
+    }
+
+    // infographic ที่ส่งให้คนไข้ใน LINE (เป็นข้อมูลสาธารณะอยู่แล้ว)
+    match /infographic/{fileName} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /{allPaths=**} { allow read, write: if false; }
+  }
+}

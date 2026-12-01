@@ -1,0 +1,83 @@
+{
+  "size": {
+    "width": 2500,
+    "height": 1686
+  },
+  "selected": true,
+  "name": "patient",
+  "chatBarText": "เมนูผู้ใช้งาน",
+  "areas": [
+    {
+      "bounds": {
+        "x": 3,
+        "y": 0,
+        "width": 868,
+        "height": 859
+      },
+      "action": {
+        "type": "uri",
+        "uri": "https://liff.line.me/2011162365-bAx1THHG/Profile"
+      }
+    },
+    {
+      "bounds": {
+        "x": 874,
+        "y": 6,
+        "width": 779,
+        "height": 849
+      },
+      "action": {
+        "type": "uri",
+        "uri": "https://liff.line.me/2011162365-bAx1THHG/WoundHistory"
+      }
+    },
+    {
+      "bounds": {
+        "x": 1663,
+        "y": 10,
+        "width": 820,
+        "height": 848
+      },
+      "action": {
+        "type": "uri",
+        "uri": "https://liff.line.me/2011162365-bAx1THHG/Form"
+      }
+    },
+    {
+      "bounds": {
+        "x": 6,
+        "y": 862,
+        "width": 868,
+        "height": 815
+      },
+      "action": {
+        "type": "uri",
+        "uri": "https://liff.line.me/2011162365-bAx1THHG/History"
+      }
+    },
+    {
+      "bounds": {
+        "x": 877,
+        "y": 858,
+        "width": 786,
+        "height": 819
+      },
+      "action": {
+        "type": "message",
+        "text": "ติดต่อเจ้าหน้าที่"
+      }
+    },
+    {
+      "bounds": {
+        "x": 1669,
+        "y": 864,
+        "width": 776,
+        "height": 812
+      },
+      "action": {
+        "type": "uri",
+        "uri": "https://liff.line.me/2011162365-bAx1THHG/Care"
+      }
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+rules_version = '2';
+
+// 🔐 กฎการเข้าถึง Firestore
+// - คนไข้ (login ผ่าน LIFF -> liffAuth): uid = LINE userId เห็น/แก้ได้เฉพาะข้อมูลของตัวเอง
+// - เจ้าหน้าที่ (login ผ่าน medicalLogin): มี claim staff == true เห็นข้อมูลคนไข้ทั้งหมด
+// - Cloud Functions ใช้ Admin SDK ไม่ถูกกฎนี้จำกัด
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function isStaff() { return signedIn() && request.auth.token.staff == true; }
+    function isSelf(uid) { return signedIn() && request.auth.uid == uid; }
+
+    // โปรไฟล์คนไข้ (document id = LINE userId)
+    match /users/{uid} {
+      allow read: if isSelf(uid) || isStaff();
+      // คนไข้สร้าง/แก้ข้อมูลตัวเองได้ แต่ตั้ง role เป็นอย่างอื่นนอกจาก patient ไม่ได้
+      allow create: if isStaff() ||
+        (isSelf(uid) && request.resource.data.get('role', 'patient') == 'patient');
+      allow update: if isStaff() ||
+        (isSelf(uid) && request.resource.data.get('role', 'patient') == resource.data.get('role', 'patient'));
+      allow delete: if isStaff();
+    }
+
+    // แบบประเมิน
+    match /ostomy_assessments/{id} {
+      allow read: if isStaff() || (signedIn() && resource.data.userId == request.auth.uid);
+      allow create: if signedIn() && request.resource.data.userId == request.auth.uid;
+      allow update, delete: if isStaff();
+    }
+
+    // ผล AI + ผลแพทย์ (เขียนโดย Cloud Functions เท่านั้น)
+    match /image_analyses/{id} {
+      allow read: if isStaff() || (signedIn() && resource.data.patientUserId == request.auth.uid);
+      allow write: if false;
+    }
+
+    // ข้อมูลสุขภาพที่เจ้าหน้าที่บันทึก
+    match /HealthRecords/{uid} {
+      allow read: if isStaff() || isSelf(uid);
+      allow write: if isStaff();
+    }
+
+    // ข้อมูลสำหรับ retrain โมเดล
+    match /model_feedback/{id} {
+      allow read: if isStaff();
+      allow write: if false;
+    }
+
+    // บัญชีเจ้าหน้าที่ (มี hash รหัสผ่าน) — ให้ Cloud Functions อ่านอย่างเดียว
+    match /nurses/{id} { allow read, write: if false; }
+    match /doctors/{id} { allow read, write: if false; }
+
+    // collection อื่น ๆ: ปิดไว้ก่อน
+    match /{document=**} { allow read, write: if false; }
+  }
+}

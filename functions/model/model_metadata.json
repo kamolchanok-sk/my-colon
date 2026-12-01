@@ -1,0 +1,58 @@
+{
+  "class_names": [
+    "Level 0",
+    "Level 1",
+    "Level 2"
+  ],
+  "input": {
+    "resize": [
+      256,
+      256
+    ],
+    "center_crop": 224,
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ]
+  },
+  "members": [
+    {
+      "file": "member_0.pth",
+      "arch": "vgg16",
+      "pre": "Original",
+      "tta": true,
+      "strategy": "partial",
+      "epochs": 13,
+      "experiment": "R B [Original] R5 color+CutMix | TTA",
+      "cv_acc": 0.7777777777777779,
+      "cv_macro_f1": 0.7520644199281971,
+      "onnx": "member_0.onnx"
+    }
+  ],
+  "model_version": "v2-20261006-1433",
+  "gates": {
+    "quality": {
+      "min_side": 200,
+      "blur_min": 23.868381361806534,
+      "brightness_min": 30.988616943359375,
+      "brightness_max": 215.036376953125
+    },
+    "ood": {
+      "bank": "ood_bank.f32",
+      "bank_shape": [
+        90,
+        4096
+      ],
+      "member": 0,
+      "pre": "Original",
+      "threshold": 0.48300275206565857,
+      "metric": "1 - max cosine similarity"
+    }
+  }
+}
